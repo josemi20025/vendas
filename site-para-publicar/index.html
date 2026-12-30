@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medidas Exatas & Projetos | Pacotes a partir de R$ 10</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-light: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --whatsapp: #22c55e;
+      --whatsapp-hover: #16a34a;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    /* Cabeçalho */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; }
+    .brand-badge {
+      background: var(--accent); color: #0b1120;
+      padding: 4px 10px; border-radius: 8px; font-size: 0.85rem; font-weight: 800;
+    }
+    .nav-links { display: none; gap: 22px; list-style: none; }
+    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.92rem; font-weight: 600; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    @media (min-width: 860px) { .nav-links { display: flex; } }
+
+    /* Botões */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 0.94rem;
+      text-decoration: none; cursor: pointer; border: none;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--whatsapp); color: #052e16; box-shadow: 0 8px 24px rgba(34, 197, 94, 0.25); }
+    .btn-primary:hover { background: var(--whatsapp-hover); color: #ffffff; }
+    .btn-accent { background: var(--accent); color: #0b1120; box-shadow: 0 8px 24px rgba(245, 158, 11, 0.25); }
+    .btn-accent:hover { background: #d97706; color: #0b1120; }
+    .btn-outline { background: var(--surface-light); color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Hero */
+    .hero { padding: 48px 0 52px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; }
+    @media (min-width: 920px) { .hero-grid { grid-template-columns: 0.95fr 1.05fr; } }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent-soft); color: var(--accent);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(2rem, 4.3vw, 3rem); line-height: 1.12; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 16px; }
+    h1 span { color: var(--accent); }
+    .hero p { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 24px; max-width: 530px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* Card Demo */
+    .demo-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 16px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+    .demo-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
+    .demo-title { font-size: 0.88rem; font-weight: 700; color: var(--text-muted); }
+    .toggle-group { display: inline-flex; background: var(--bg); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
+    .toggle-btn {
+      background: transparent; color: var(--text-muted); border: none;
+      padding: 7px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: all 0.2s;
+    }
+    .toggle-btn.active { background: var(--accent); color: #0b1120; }
+
+    .photo-frame {
+      position: relative; border-radius: 14px; overflow: hidden;
+      background: #0f172a; border: 1px solid var(--border); aspect-ratio: 16 / 10; cursor: zoom-in;
+    }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .overlay-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transition: opacity 0.28s ease; }
+    .overlay-svg.hidden { opacity: 0; }
+    .demo-caption { margin-top: 12px; font-size: 0.88rem; color: var(--text-muted); }
+
+    /* Seções */
+    section { padding: 56px 0; }
+    .section-head { text-align: center; max-width: 740px; margin: 0 auto 36px; }
+    .section-head h2 { font-size: clamp(1.6rem, 3.2vw, 2.25rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .section-head p { color: var(--text-muted); font-size: 1rem; }
+
+    /* Oferta 10 / 20 / Combo 30 */
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; align-items: stretch; }
+    .price-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 28px 24px; display: flex; flex-direction: column; position: relative;
+    }
+    .price-card.featured {
+      border: 2px solid var(--accent);
+      background: linear-gradient(160deg, #172033 0%, #0f172a 100%);
+      box-shadow: 0 20px 45px rgba(245, 158, 11, 0.16);
+    }
+    .popular-tag {
+      position: absolute; top: -13px; right: 20px; background: var(--accent); color: #0b1120;
+      font-size: 0.78rem; font-weight: 800; padding: 5px 14px; border-radius: 999px; text-transform: uppercase;
+    }
+    .pack-badge {
+      display: inline-block; width: fit-content; font-size: 0.78rem; font-weight: 800;
+      padding: 4px 10px; border-radius: 8px; margin-bottom: 10px;
+      background: var(--surface-light); color: var(--accent); border: 1px solid var(--border);
+    }
+    .price-name { font-size: 1.28rem; font-weight: 800; margin-bottom: 6px; }
+    .price-desc { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 18px; }
+    .price-value { font-size: 2.4rem; font-weight: 800; margin-bottom: 18px; color: var(--text); }
+    .price-value span { color: var(--accent); }
+    .price-value small { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); }
+    .price-list { list-style: none; margin-bottom: 24px; flex: 1; }
+    .price-list li { display: flex; gap: 10px; margin-bottom: 10px; font-size: 0.92rem; color: #e2e8f0; }
+    .price-list li::before { content: "✓"; color: var(--whatsapp); font-weight: 800; flex-shrink: 0; }
+
+    /* Filtros e Galeria */
+    .tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+    .tab-btn {
+      background: var(--surface); color: var(--text-muted); border: 1px solid var(--border);
+      padding: 9px 17px; border-radius: 999px; font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: all 0.2s;
+    }
+    .tab-btn.active { background: var(--accent); color: #0b1120; border-color: var(--accent); }
+
+    .gallery-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 820px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+    .gallery-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .gallery-card.is-hidden { display: none; }
+    .gallery-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #0f172a; cursor: zoom-in; }
+    .gallery-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+    .gallery-card:hover .gallery-media img { transform: scale(1.02); }
+    .badge-corner {
+      position: absolute; top: 12px; left: 12px; z-index: 2;
+      background: rgba(11, 17, 32, 0.88); color: var(--accent); border: 1px solid rgba(245, 158, 11, 0.5);
+      padding: 4px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 800;
+    }
+    .zoom-hint {
+      position: absolute; top: 12px; right: 12px; z-index: 2;
+      background: rgba(11, 17, 32, 0.78); color: #e2e8f0;
+      padding: 4px 9px; border-radius: 8px; font-size: 0.74rem; font-weight: 700;
+    }
+    .gallery-body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .gallery-body h3 { font-size: 1.15rem; font-weight: 800; }
+    .gallery-body p { color: var(--text-muted); font-size: 0.93rem; }
+    .specs-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .pill {
+      background: var(--bg); border: 1px solid var(--border); color: #e2e8f0;
+      padding: 5px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 700;
+    }
+    .pill strong { color: var(--accent); }
+    .card-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 10px; flex-wrap: wrap; }
+    .mini-toggle {
+      background: var(--surface-light); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 9px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .mini-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100; background: rgba(5, 8, 18, 0.92);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner { position: relative; max-width: 980px; width: 100%; }
+    .lightbox-frame { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); aspect-ratio: 16 / 10; background: #0f172a; }
+    .lightbox-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .lightbox-close {
+      position: absolute; top: -44px; right: 0; background: var(--surface-light); color: var(--text);
+      border: 1px solid var(--border); padding: 7px 14px; border-radius: 10px; font-weight: 800; cursor: pointer;
+    }
+
+    footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; color: var(--text-muted); font-size: 0.88rem; }
+    .wa-float {
+      position: fixed; right: 18px; bottom: 18px; z-index: 60;
+      background: var(--whatsapp); color: #052e16; font-weight: 800; padding: 13px 18px;
+      border-radius: 999px; text-decoration: none; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+      display: inline-flex; align-items: center; gap: 8px; font-size: 0.92rem;
+    }
+    .wa-float:hover { background: var(--whatsapp-hover); color: #ffffff; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="brand-badge">📏 MEDIDAS & PROJETOS</span>
+        <span id="brand-city">Envio Digital Imediato</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#pacotes">Pacotes (R$ 10 / 20 / 30)</a></li>
+        <li><a href="#modelos">Fotos e Medidas</a></li>
+      </ul>
+      <a href="#" class="btn btn-primary wa-link" data-msg="Olá! Quero saber mais sobre os pacotes de R$ 10, R$ 20 e o Combo de R$ 30.">
+        Comprar no WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">🔥 Oferta Especial: Pacotes a partir de R$ 10</div>
+          <h1>Casas com <span>medidas exatas</span>, projetos e guias de obra.</h1>
+          <p>
+            Escolha o pacote ideal para você: <strong>guias para economizar na obra (R$ 10)</strong>, <strong>100 projetos + fotos com medidas exatas (R$ 20)</strong> ou leve o <strong>Combo Completo por R$ 30</strong>!
+          </p>
+          <div class="hero-actions">
+            <a href="#pacotes" class="btn btn-accent">Ver Pacotes (R$ 10 / 20 / 30)</a>
+            <a href="#modelos" class="btn btn-outline">Ver Fotos e Modelos</a>
+          </div>
+        </div>
+
+        <div class="demo-card">
+          <div class="demo-header">
+            <span class="demo-title">Exemplo do Pacote 2 & Combo (clique para ampliar):</span>
+            <div class="toggle-group">
+              <button class="toggle-btn" id="btn-comum" type="button">Foto Comum</button>
+              <button class="toggle-btn active" id="btn-medidas" type="button">Com Medidas</button>
+            </div>
+          </div>
+
+          <div class="photo-frame" onclick="openLightbox(this)">
+            <img src="imagens/cozinha-moderna.jpg" alt="Cozinha planejada moderna com medidas exatas" />
+            <svg id="hero-measure-layer" class="overlay-svg" viewBox="0 0 800 500" preserveAspectRatio="none">
+              <line x1="65" y1="445" x2="215" y2="445" stroke="#22c55e" stroke-width="3.5" />
+              <rect x="80" y="405" width="120" height="30" rx="7" fill="rgba(11,17,32,0.9)" stroke="#22c55e" stroke-width="2" />
+              <text x="140" y="425" fill="#22c55e" font-size="14" font-weight="800" text-anchor="middle">Geladeira 85cm</text>
+
+              <line x1="400" y1="305" x2="400" y2="465" stroke="#f59e0b" stroke-width="3.5" />
+              <rect x="335" y="370" width="130" height="30" rx="7" fill="rgba(11,17,32,0.9)" stroke="#f59e0b" stroke-width="2" />
+              <text x="400" y="390" fill="#f59e0b" font-size="14" font-weight="800" text-anchor="middle">Pia Alt: 90 cm</text>
+
+              <line x1="485" y1="215" x2="485" y2="305" stroke="#f59e0b" stroke-width="3" />
+              <rect x="498" y="245" width="108" height="28" rx="7" fill="rgba(11,17,32,0.9)" stroke="#f59e0b" stroke-width="2" />
+              <text x="552" y="264" fill="#f59e0b" font-size="13" font-weight="800" text-anchor="middle">Vão: 68 cm</text>
+
+              <line x1="230" y1="68" x2="575" y2="68" stroke="#f59e0b" stroke-width="3.5" />
+              <rect x="332" y="30" width="142" height="28" rx="7" fill="rgba(11,17,32,0.9)" stroke="#f59e0b" stroke-width="2" />
+              <text x="403" y="49" fill="#f59e0b" font-size="13" font-weight="800" text-anchor="middle">Armário: 2,40 m</text>
+            </svg>
+          </div>
+          <div class="demo-caption" id="demo-status-text">
+            ✅ Com medidas: altura da pia (90 cm), vão da geladeira, armários e muito mais.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pacotes Separados: R$ 10 | R$ 20 | Combo R$ 30 -->
+    <section id="pacotes">
+      <div class="container">
+        <div class="section-head">
+          <h2>Escolha seu Pacote ou Leve Tudo no Combo</h2>
+          <p>Pagamento único via Pix/WhatsApp e entrega imediata dos arquivos digitais.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Pacote 1: R$ 10 -->
+          <div class="price-card">
+            <span class="pack-badge">PACOTE 1</span>
+            <div class="price-name">Kit Obra Sem Erros & Orçamento</div>
+            <div class="price-desc">Para evitar desperdícios, calcular material e saber quanto cobrar ou gastar.</div>
+            <div class="price-value"><span>R$ 10</span> <small>/ pagamento único</small></div>
+            <ul class="price-list">
+              <li>PDF: Como Evitar Erros de Construção</li>
+              <li>Planilha Excel: Determinação Consumo de Cimento</li>
+              <li>PDF: Guia Prático de Quanto Cobrar</li>
+              <li>PDF: Simulador de Custos da Obra</li>
+            </ul>
+            <a href="#" class="btn btn-outline wa-link" data-msg="Olá! Quero comprar o PACOTE 1 (Kit Obra Sem Erros & Orçamento) de R$ 10,00.">
+              Quero o Pacote 1 (R$ 10)
+            </a>
+          </div>
+
+          <!-- Pacote 2: R$ 20 -->
+          <div class="price-card">
+            <span class="pack-badge">PACOTE 2</span>
+            <div class="price-name">Pack Projetos + Casas com Medidas</div>
+            <div class="price-desc">Modelos prontos de pergolados, hidráulica e fotos de casas com cotas reais.</div>
+            <div class="price-value"><span>R$ 20</span> <small>/ pagamento único</small></div>
+            <ul class="price-list">
+              <li>PDF Gigante: 100 Projetos de Pergolados e Toldos</li>
+              <li>Projetos Hidráulicos: Água Fria e Água Pluvial</li>
+              <li>Fotos de Casas e Ambientes com Medidas Exatas (pia, armários, quartos, banheiro)</li>
+              <li>Planta Baixa 3D com Divisão dos Cômodos</li>
+            </ul>
+            <a href="#" class="btn btn-outline wa-link" data-msg="Olá! Quero comprar o PACOTE 2 (100 Projetos + Casas com Medidas) de R$ 20,00.">
+              Quero o Pacote 2 (R$ 20)
+            </a>
+          </div>
+
+          <!-- Combo Completo: R$ 30 -->
+          <div class="price-card featured">
+            <span class="popular-tag">🏆 LEVA TUDO</span>
+            <span class="pack-badge">PACOTE 3 • COMBO COMPLETO</span>
+            <div class="price-name">Acesso Total: Obra + Projetos + Medidas</div>
+            <div class="price-desc">Leve os dois pacotes completos juntos em um único envio imediato!</div>
+            <div class="price-value"><span>R$ 30</span> <small>/ leva tudo</small></div>
+            <ul class="price-list">
+              <li><strong>Tudo do Pacote 1:</strong> Erros de Construção, Planilha de Cimento, Quanto Cobrar e Simulador de Custos</li>
+              <li><strong>Tudo do Pacote 2:</strong> 100 Projetos de Pergolados e Toldos + Água Fria e Pluvial</li>
+              <li><strong>Todas as Fotos Cotadas:</strong> Fachadas, Cozinha, Sala, Quarto, Banheiro e Planta 3D</li>
+              <li><strong>Entrega Imediata:</strong> Link completo direto no seu WhatsApp</li>
+            </ul>
+            <a href="#" class="btn btn-primary wa-link" data-msg="Olá! Quero aproveitar o COMBO COMPLETO (Leva Tudo) de R$ 30,00!">
+              Quero o Combo Completo (R$ 30)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeria de Fotos e Modelos -->
+    <section id="modelos">
+      <div class="container">
+        <div class="section-head">
+          <h2>Amostra das Fotos com Medidas, Casas e Divisão</h2>
+          <p>Clique em qualquer foto para ampliar em tela cheia ou filtre por categoria.</p>
+        </div>
+
+        <div class="tabs" id="gallery-filters">
+          <button class="tab-btn active" type="button" data-filter="all">Todos (7)</button>
+          <button class="tab-btn" type="button" data-filter="casas">Modelos de Casas (2)</button>
+          <button class="tab-btn" type="button" data-filter="ambientes">Ambientes com Medidas (4)</button>
+          <button class="tab-btn" type="button" data-filter="planta">Divisão / Planta (1)</button>
+        </div>
+
+        <div class="gallery-grid">
+          <!-- 1. Casa Térrea -->
+          <article class="gallery-card" data-category="casas">
+            <div class="gallery-media" onclick="openLightbox(this)">
+              <span class="badge-corner">🏠 Casa Térrea Contemporânea</span>
+              <span class="zoom-hint">🔍 Ampliar</span>
+              <img src="imagens/casa-modelo.jpg" alt="Fachada de casa moderna brasileira com medidas" />
+              <svg class="overlay-svg card-overlay" viewBox="0 0 800 500" preserveAspectRatio="none">
+                <line x1="80" y1="455" x2="720" y2="455" stroke="#f59e0b" stroke-width="3.5" />
+                <rect x="310" y="415" width="180" height="30" rx="7" fill="rgba(11,17,32,0.9)" stroke="#f59e0b" stroke-width="2" />
+                <text x="400" y="435" fill="#f59e0b" font-size="14" font-weight="800" text-anchor="middle">Frente Terreno: 12,0 m</text>
+                <line x1="750" y1="115" x2="750" y2="415" stroke="#22c55e" stroke-width="3" />
+                <rect x="595" y="250" width="142" height="28" rx="7" fill="rgba(11,17,32,0.9)" stroke="#22c55e" stroke-width="2" />
+                <text x="666" y="269" fill="#22c55e" font-size="13" font-weight="800" text-anchor="middle">Altura: 6,40 m</text>
+              </svg>
+            </div>
+            <div class="gallery-body">
+              <h3>Modelo Casa Térrea + Medidas Externas</h3>
+              <p>Fachada valorizada com medidas de testada do terreno, altura e largura de garagem.</p>
+              <div class="specs-pills">
+                <span class="pill">Frente: <strong>12,0 m</strong></span>
+                <span class="pill">Área: <strong>165 m²</strong></span>
+                <span class="pill">Garagem: <strong>2 vagas</strong></span>
+              </div>
+              <div class="card-actions">
+                <button class="mini-toggle" type="button" onclick="toggleCardOverlay(this)">Ocultar/Mostrar Medidas</button>
+                <a href="#" class="btn btn-primary wa-link" style="padding: 8px 14px; font-size: 0.85rem;" data-msg="Olá! Quero o Combo de R$ 30 com as fotos e projetos.">Quero no Combo R$ 30</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Sobrado -->
+          <article class="gallery-card" data-category="casas">
+            <div class="gallery-media" onclick="openLightbox(this)">
+              <span class="badge-corner">🏡 Sobrado 2 Andares</span>
+              <span class="zoom-hint">🔍 Ampliar</span>
+              <img src="imagens/sobrado-modelo.jpg" alt="Sobrado moderno de 2 andares com garagem e sacada" />
+              <svg class="overlay-svg card-overlay" viewBox="0 0 800 500" preserveAspectRatio="none">
+                <line x1="90" y1="455" x2="710" y2="455" stroke="#f59e0b" stroke-width="3.5" />
+                <rect x="295" y="415" width="210" height="30" rx="7" fill="rgba(11,17,32,0.9)" stroke="#f59e0b" stroke-width="2" />
+                <text x="400" y="435" fill="#f59e0b" font-size="14" font-weight="800" text-anchor="middle">Garagem Coberta: 5,80 m</text>
+                <line x1="210" y1="185" x2="540" y2="185" stroke="#22c55e" stroke-width="3" />
+                <rect x="305" y="148" width="140" height="28" rx="7" fill="rgba(11,17,32,0.9)" stroke="#22c55e" stroke-width="2" />
+                <text x="375" y="167" fill="#22c55e" font-size="13" font-weight="800" text-anchor="middle">Sacada: 4,20 m</text>
+              </svg>
+            </div>
+            <div class="gallery-body">
+              <h3>Modelo Sobrado + Garagem e Sacada</h3>
+              <p>Mostra o vão livre da garagem para 2 carros e largura da sacada superior.</p>
+              <div class="specs-pills">
+                <span class="pill">Terreno: <strong>10 x 25 m</strong></span>
+                <span class="pill">Construção: <strong>220 m²</strong></span>
+                <span class="pill">Sacada: <strong>4,20 m</strong></span>
+              </div>
+              <div class="card-actions">
+                <button class="mini-toggle" type="button" onclick="toggleCardOverlay(this)">Ocultar/Mostrar Medidas</button>
+                <a href="#" class="btn btn-primary wa-link" style="padding: 8px 14px; font-size: 0.85rem;" data-msg="Olá! Quero o Pacote 2 (R$ 20) ou Combo (R$ 30).">Quero no Combo R$ 30</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Cozinha -->
+          <article class="gallery-card" data-category="ambientes">
+            <div class="gallery-media" onclick="openLightbox(this)">
+              <span class="badge-corner">🍽️ Cozinha, Pia e Armários</span>
+              <span class="zoom-hint">🔍 Ampliar</span>
+              <img src="imagens/cozinha-moderna.jpg" alt="Cozinha planejada com medidas de pia e armários" />
+              <svg class="overlay-svg card-overlay" viewBox="0 0 800 500" preserveAspectRatio="none">
+                <line x1="400" y1="305" x2="400" y2="465" stroke="#f59e0b" stroke-width="3.5" />
+                <rect x="335" y="370" width="130" height="30" rx="7" fill="rgba(11,17,32,0.9)" stroke="#f59e0b" stroke-width="2" />
+                <text x="400" y="390" fill="#f59e0b" font-size="14" font-weight="800" text-anchor="middle">Pia Alt: 90 cm</text>
+                <line x1="65" y1="445" x2="215" y2="445" stroke="#22c55e" stroke-width="3.5" />
+                <rect x="75" y="405" width="130" height="30" rx="7" fill="rgba(11,17,32,0.9)" stroke="#22c55e" stroke-width="2" />
+                <text x="140" y="425" fill="#22c55e" font-size="13" font-weight="800" text-anchor="middle">Geladeira: 85 cm</text>
+              </svg>
+            </div>
+            <div class="gallery-body">
+              <h3>Cozinha: Altura de Pia e Vãos</h3>
+              <p>Altura da bancada, profundidade da pedra, vão da geladeira e distância até os armários superiores.</p>
+              <div class="specs-pills">
+                <span class="pill">Alt. Pia: <strong>90 cm</strong></span>
+                <span class="pill">Vão Armário: <strong>68 cm</strong></span>
+                <span class="pill">Geladeira: <strong>85 cm</strong></span>
+              </div>
+              <div class="card-actions">
+                <button class="mini-toggle" type="button" onclick="toggleCardOverlay(this)">Ocultar/Mostrar Medidas</button>
+                <a href="#" class="btn btn-primary wa-link" style="padding: 8px 14px; font-size: 0.85rem;" data-msg="Olá! Quero o Pacote 2 de R$ 20 com as fotos medidas.">Quero no Pacote R$ 20</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Sala -->
+          <article class="gallery-card" data-category="ambientes">
+            <div class="gallery-media" onclick="openLightbox(this)">
+              <span class="badge-corner">🛋️ Sala e Pé-Direito</span>
+              <span class="zoom-hint">🔍 Ampliar</span>
+              <img src="imagens/sala-moderna.jpg" alt="Sala de estar moderna com medidas de parede e sofá" />
+              <svg class="overlay-svg card-overlay" viewBox="0 0 800 500" preserveAspectRatio="none">
+                <line x1="55" y1="45" x2="55" y2="430" stroke="#f59e0b" stroke-width="3.5" />
+                <rect x="70" y="210" width="145" height="30" rx="7" fill="rgba(11,17,32,0.9)" stroke="#f59e0b" stroke-width="2" />
+                <text x="142" y="230" fill="#f59e0b" font-size="13" font-weight="800" text-anchor="middle">Pé-direito: 2,75 m</text>
+                <line x1="250" y1="100" x2="560" y2="100" stroke="#22c55e" stroke-width="3.5" />
+                <rect x="330" y="60" width="150" height="28" rx="7" fill="rgba(11,17,32,0.9)" stroke="#22c55e" stroke-width="2" />
+                <text x="405" y="79" fill="#22c55e" font-size="13" font-weight="800" text-anchor="middle">Painel TV: 2,60 m</text>
+              </svg>
+            </div>
+            <div class="gallery-body">
+              <h3>Sala de Estar e Circulação</h3>
+              <p>Largura da parede do sofá, espaço para painel de TV e altura do pé-direito.</p>
+              <div class="specs-pills">
+                <span class="pill">Sala: <strong>3,80 x 4,50 m</strong></span>
+                <span class="pill">Pé-direito: <strong>2,75 m</strong></span>
+                <span class="pill">Painel: <strong>2,60 m</strong></span>
+              </div>
+              <div class="card-actions">
+                <button class="mini-toggle" type="button" onclick="toggleCardOverlay(this)">Ocultar/Mostrar Medidas</button>
+                <a href="#" class="btn btn-primary wa-link" style="padding: 8px 14px; font-size: 0.85rem;" data-msg="Olá! Quero o Pacote 2 de R$ 20.">Quero no Pacote R$ 20</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Quarto -->
+          <article class="gallery-card" data-category="ambientes">
+            <div class="gallery-media" onclick="openLightbox(this)">
+              <span class="badge-corner">🛏️ Quarto e Guarda-Roupa</span>
+              <span class="zoom-hint">🔍 Ampliar</span>
+              <img src="imagens/quarto-planejado.jpg" alt="Quarto de casal com medidas de cama e guarda-roupa" />
+              <svg class="overlay-svg card-overlay" viewBox="0 0 800 500" preserveAspectRatio="none">
+                <line x1="255" y1="445" x2="520" y2="445" stroke="#f59e0b" stroke-width="3.5" />
+                <rect x="305" y="405" width="165" height="30" rx="7" fill="rgba(11,17,32,0.9)" stroke="#f59e0b" stroke-width="2" />
+                <text x="387" y="425" fill="#f59e0b" font-size="13" font-weight="800" text-anchor="middle">Vão Cama: 2,20 m</text>
+                <line x1="560" y1="85" x2="735" y2="85" stroke="#22c55e" stroke-width="3.5" />
+                <rect x="565" y="45" width="165" height="28" rx="7" fill="rgba(11,17,32,0.9)" stroke="#22c55e" stroke-width="2" />
+                <text x="647" y="64" fill="#22c55e" font-size="12" font-weight="800" text-anchor="middle">Armário: 2,10 x 2,65m</text>
+              </svg>
+            </div>
+            <div class="gallery-body">
+              <h3>Quarto: Cama, Janela e Armário</h3>
+              <p>Espaço para cama Queen/King, altura do peitoril da janela e vão do guarda-roupa.</p>
+              <div class="specs-pills">
+                <span class="pill">Quarto: <strong>3,20 x 3,60 m</strong></span>
+                <span class="pill">Guarda-roupa: <strong>2,10 m</strong></span>
+                <span class="pill">Peitoril: <strong>1,05 m</strong></span>
+              </div>
+              <div class="card-actions">
+                <button class="mini-toggle" type="button" onclick="toggleCardOverlay(this)">Ocultar/Mostrar Medidas</button>
+                <a href="#" class="btn btn-primary wa-link" style="padding: 8px 14px; font-size: 0.85rem;" data-msg="Olá! Quero o Pacote 2 de R$ 20.">Quero no Pacote R$ 20</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Banheiro -->
+          <article class="gallery-card" data-category="ambientes">
+            <div class="gallery-media" onclick="openLightbox(this)">
+              <span class="badge-corner">🚿 Banheiro: Bancada e Box</span>
+              <span class="zoom-hint">🔍 Ampliar</span>
+              <img src="imagens/banheiro-suite.jpg" alt="Banheiro suíte moderno com medidas de bancada e box" />
+              <svg class="overlay-svg card-overlay" viewBox="0 0 800 500" preserveAspectRatio="none">
+                <line x1="150" y1="300" x2="430" y2="300" stroke="#f59e0b" stroke-width="3.5" />
+                <rect x="215" y="260" width="150" height="28" rx="7" fill="rgba(11,17,32,0.9)" stroke="#f59e0b" stroke-width="2" />
+                <text x="290" y="279" fill="#f59e0b" font-size="13" font-weight="800" text-anchor="middle">Bancada: 1,25 m</text>
+                <line x1="485" y1="435" x2="680" y2="435" stroke="#22c55e" stroke-width="3.5" />
+                <rect x="515" y="395" width="135" height="28" rx="7" fill="rgba(11,17,32,0.9)" stroke="#22c55e" stroke-width="2" />
+                <text x="582" y="414" fill="#22c55e" font-size="13" font-weight="800" text-anchor="middle">Box: 90 x 1,10 m</text>
+              </svg>
+            </div>
+            <div class="gallery-body">
+              <h3>Banheiro: Pia, Espelho e Box</h3>
+              <p>Largura e altura da bancada/cuba, espaço do espelho e dimensões do box.</p>
+              <div class="specs-pills">
+                <span class="pill">Alt. Pia: <strong>88 cm</strong></span>
+                <span class="pill">Bancada: <strong>1,25 m</strong></span>
+                <span class="pill">Box: <strong>90 x 1,10 m</strong></span>
+              </div>
+              <div class="card-actions">
+                <button class="mini-toggle" type="button" onclick="toggleCardOverlay(this)">Ocultar/Mostrar Medidas</button>
+                <a href="#" class="btn btn-primary wa-link" style="padding: 8px 14px; font-size: 0.85rem;" data-msg="Olá! Quero o Pacote 2 de R$ 20.">Quero no Pacote R$ 20</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. Planta Baixa 3D -->
+          <article class="gallery-card" data-category="planta" style="grid-column: 1 / -1;">
+            <div class="gallery-media" onclick="openLightbox(this)" style="aspect-ratio: 21 / 10;">
+              <span class="badge-corner">🗺️ Divisão Completa dos Cômodos (Planta 3D)</span>
+              <span class="zoom-hint">🔍 Ampliar</span>
+              <img src="imagens/planta-divisao.jpg" alt="Planta baixa 3D mostrando divisão da casa" />
+              <svg class="overlay-svg card-overlay" viewBox="0 0 800 380" preserveAspectRatio="none">
+                <rect x="135" y="95" width="135" height="28" rx="7" fill="rgba(11,17,32,0.9)" stroke="#f59e0b" stroke-width="2" />
+                <text x="202" y="114" fill="#f59e0b" font-size="12" font-weight="800" text-anchor="middle">Quarto 1: 11,5 m²</text>
+                <rect x="495" y="95" width="135" height="28" rx="7" fill="rgba(11,17,32,0.9)" stroke="#f59e0b" stroke-width="2" />
+                <text x="562" y="114" fill="#f59e0b" font-size="12" font-weight="800" text-anchor="middle">Quarto 2: 10,2 m²</text>
+                <rect x="295" y="255" width="210" height="28" rx="7" fill="rgba(11,17,32,0.9)" stroke="#22c55e" stroke-width="2" />
+                <text x="400" y="274" fill="#22c55e" font-size="12" font-weight="800" text-anchor="middle">Sala + Cozinha: 28,0 m²</text>
+              </svg>
+            </div>
+            <div class="gallery-body">
+              <h3>Planta e Divisão Completa dos Cômodos</h3>
+              <p>Visão superior da divisão de sala, cozinha, 2 quartos, banheiro e área de serviço com metragens.</p>
+              <div class="specs-pills">
+                <span class="pill">2 Quartos</span>
+                <span class="pill">Sala + Cozinha Integrada</span>
+                <span class="pill">Área de Serviço</span>
+                <span class="pill">Total: <strong>68 m²</strong></span>
+              </div>
+              <div class="card-actions">
+                <button class="mini-toggle" type="button" onclick="toggleCardOverlay(this)">Ocultar/Mostrar Medidas</button>
+                <a href="#" class="btn btn-primary wa-link" style="padding: 8px 14px; font-size: 0.85rem;" data-msg="Olá! Quero o Combo Completo de R$ 30!">Levar Tudo no Combo R$ 30</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> Medidas Exatas & Projetos — Pacotes de R$ 10, R$ 20 e Combo R$ 30.</p>
+    </div>
+  </footer>
+
+  <a href="#" class="wa-float wa-link" data-msg="Olá! Quero garantir o Combo Completo de R$ 30!">💬 Comprar Agora</a>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" type="button" onclick="closeLightbox(event, true)">✕ Fechar</button>
+      <div class="lightbox-frame" id="lightbox-frame"></div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================================
+    // CONFIGURAÇÃO RÁPIDA: EDITE SEU WHATSAPP AQUI
+    // ==========================================================
+    const CONFIG = {
+      whatsappNumero: "5564999105813", // WhatsApp configurado: (64) 99910-5813
+      cidade: "Envio Digital Imediato"
+    };
+
+    document.getElementById("brand-city").textContent = CONFIG.cidade;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.querySelectorAll(".wa-link").forEach((link) => {
+      const msg = encodeURIComponent(link.dataset.msg || "Olá! Quero comprar um pacote.");
+      link.href = `https://wa.me/${CONFIG.whatsappNumero}?text=${msg}`;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    });
+
+    const btnComum = document.getElementById("btn-comum");
+    const btnMedidas = document.getElementById("btn-medidas");
+    const heroMeasureLayer = document.getElementById("hero-measure-layer");
+    const demoStatus = document.getElementById("demo-status-text");
+
+    btnComum.addEventListener("click", () => {
+      btnComum.classList.add("active");
+      btnMedidas.classList.remove("active");
+      heroMeasureLayer.classList.add("hidden");
+      demoStatus.textContent = "❌ Foto comum: bonita, mas o cliente não sabe se a geladeira ou os móveis cabem.";
+    });
+
+    btnMedidas.addEventListener("click", () => {
+      btnMedidas.classList.add("active");
+      btnComum.classList.remove("active");
+      heroMeasureLayer.classList.remove("hidden");
+      demoStatus.textContent = "✅ Com medidas: altura da pia (90 cm), vão da geladeira, armários e muito mais.";
+    });
+
+    function toggleCardOverlay(button) {
+      const card = button.closest(".gallery-card");
+      card.querySelector(".card-overlay").classList.toggle("hidden");
+    }
+
+    const filterButtons = document.querySelectorAll("#gallery-filters .tab-btn");
+    const galleryCards = document.querySelectorAll(".gallery-card");
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        galleryCards.forEach((card) => {
+          card.classList.toggle("is-hidden", filter !== "all" && card.dataset.category !== filter);
+        });
+      });
+    });
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxFrame = document.getElementById("lightbox-frame");
+    function openLightbox(mediaEl) {
+      const img = mediaEl.querySelector("img").cloneNode(true);
+      const svg = mediaEl.querySelector("svg");
+      lightboxFrame.innerHTML = "";
+      lightboxFrame.appendChild(img);
+      if (svg && !svg.classList.contains("hidden")) {
+        lightboxFrame.appendChild(svg.cloneNode(true));
+      }
+      lightbox.classList.add("open");
+    }
+    function closeLightbox(event, force = false) {
+      if (force || event.target === lightbox) {
+        lightbox.classList.remove("open");
+      }
+    }
+  </script>
+</body>
+</html>
